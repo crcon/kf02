@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>独立储能合作开发协议 · 展示平台</title>
+<style>
+  :root{
+    --bg:#f5f7fb;
+    --panel:#ffffff;
+    --panel-2:#f2f5fa;
+    --line:#e3e8f0;
+    --line-2:#eef1f7;
+    --text:#1a2338;
+    --text-2:#415070;
+    --muted:#7a879f;
+    --accent:#2a62ff;
+    --accent-soft:#e8efff;
+    --accent-2:#0fb57a;
+    --accent-2-soft:#e2f7ee;
+    --warn:#d97706;
+    --warn-soft:#fff3e0;
+    --danger:#d83a52;
+    --danger-soft:#fdeaee;
+    --chip:#eef2f9;
+    --shadow:0 1px 2px rgba(20,30,60,.04), 0 6px 20px rgba(20,30,60,.06);
+    --shadow-sm:0 1px 2px rgba(20,30,60,.04), 0 2px 8px rgba(20,30,60,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.7}
+  a{color:var(--accent);text-decoration:none}
+  button{font-family:inherit}
+
+  header{
+    position:sticky;top:0;z-index:20;backdrop-filter:saturate(180%) blur(14px);
+    background:rgba(255,255,255,.85);border-bottom:1px solid var(--line)
+  }
+  .nav{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:15px;letter-spacing:.5px;margin-right:auto}
+  .brand span{color:var(--accent)}
+  .nav a.tab{
+    padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text-2);
+    font-size:13px;transition:.2s;background:#fff
+  }
+  .nav a.tab:hover{color:var(--accent);border-color:var(--accent)}
+  .nav a.tab.active{color:#fff;background:var(--accent);border-color:var(--accent)}
+
+  .hero{max-width:1200px;margin:28px auto 0;padding:0 24px}
+  .hero-card{
+    position:relative;overflow:hidden;border-radius:22px;padding:30px 32px;
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgba(42,98,255,.10), transparent 60%),
+      radial-gradient(60% 90% at 0% 100%, rgba(15,181,122,.10), transparent 60%),
+      linear-gradient(180deg,#ffffff, #fbfcff);
+    border:1px solid var(--line);box-shadow:var(--shadow)
+  }
+  .hero h1{font-size:28px;margin:0 0 8px;letter-spacing:.3px}
+  .hero .sub{color:var(--muted);margin:0}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:22px}
+  .meta .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:.2s}
+  .meta .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:#cfd7e6}
+  .meta .k{font-size:12px;color:var(--muted)}
+  .meta .v{font-size:15px;margin-top:4px;font-weight:700;color:var(--text)}
+
+  .pay-hero{max-width:1200px;margin:22px auto 0;padding:0 24px}
+  .pay-hero-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .pay-hero-head h2{margin:0;font-size:20px;letter-spacing:.3px}
+  .pay-hero-head .tip{color:var(--muted);font-size:13px}
+
+  .bar-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+  .bar{display:flex;height:18px;border-radius:999px;overflow:hidden;background:#eef1f7;margin:6px 0 14px}
+  .bar > div{
+    position:relative;transition:filter .2s,transform .2s;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;letter-spacing:.5px
+  }
+  .bar > div:hover{filter:brightness(1.06)}
+  .bar > div.active{outline:3px solid rgba(42,98,255,.3);outline-offset:-3px}
+  .bar .seg1{flex:30;background:linear-gradient(90deg,#2a62ff,#4d82ff)}
+  .bar .seg2{flex:20;background:linear-gradient(90deg,#4d82ff,#0fb57a)}
+  .bar .seg3{flex:20;background:linear-gradient(90deg,#0fb57a,#22c993)}
+  .bar .seg4{flex:30;background:linear-gradient(90deg,#22c993,#f6c453)}
+
+  .pay-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){.pay-cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.pay-cards{grid-template-columns:1fr}}
+  .pay-card{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    cursor:pointer;transition:.2s
+  }
+  .pay-card:hover{border-color:#c5d0e5;box-shadow:var(--shadow-sm);transform:translateY(-2px)}
+  .pay-card.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft), var(--shadow-sm)}
+  .pay-card .step{font-size:12px;color:var(--muted)}
+  .pay-card .pct{font-size:28px;font-weight:800;color:var(--accent);letter-spacing:.5px}
+  .pay-card .amt{font-size:13px;color:var(--text-2);margin-top:-2px}
+  .pay-card .title{font-size:14px;font-weight:700;margin-top:8px}
+  .pay-card .eta{
+    display:inline-block;font-size:11px;color:var(--accent-2);background:var(--accent-2-soft);
+    border-radius:999px;padding:2px 8px;margin-top:6px
+  }
+  .pay-card .cond{font-size:12.5px;color:var(--text-2);margin-top:10px}
+  .pay-card .cond .hd{color:var(--muted);font-size:11.5px;margin-bottom:4px;letter-spacing:.3px}
+  .cond-list{list-style:none;padding:0;margin:4px 0 0}
+  .cond-list li{
+    position:relative;padding:3px 0 3px 20px;font-size:12.5px;color:var(--text-2);line-height:1.55
+  }
+  .cond-list li::before{
+    content:"✓";position:absolute;left:0;top:3px;color:var(--accent-2);font-weight:800;font-size:12px
+  }
+  .pay-node .cond-list li{font-size:13px}
+
+  main{max-width:1200px;margin:20px auto 80px;padding:0 24px}
+  section{margin:36px 0;scroll-margin-top:84px}
+  .section-title{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+  .section-title .num{
+    width:28px;height:28px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+    display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px
+  }
+  .section-title h2{font-size:20px;margin:0}
+  .section-title .hint{color:var(--muted);font-size:12px;margin-left:6px}
+
+  .grid{display:grid;gap:14px}
+  .grid.c2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .grid.c3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .grid.c4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:.2s}
+  .card:hover{border-color:#c5d0e5;box-shadow:var(--shadow-sm)}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+  .card ul{margin:6px 0 0 18px;padding:0;color:var(--text-2)}
+  .card li{margin:4px 0}
+  .card .big{font-size:26px;font-weight:800;color:var(--text)}
+
+  .chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--text-2);font-size:12px;margin:2px 4px 2px 0}
+  .chip.ok{color:var(--accent-2);background:var(--accent-2-soft)}
+  .chip.warn{color:var(--warn);background:var(--warn-soft)}
+  .chip.danger{color:var(--danger);background:var(--danger-soft)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line-2);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;background:#fafcff;font-size:12.5px;letter-spacing:.3px}
+  tr:last-child td{border-bottom:none}
+  tbody tr{transition:.15s}
+  tbody tr:hover{background:#f7faff}
+
+  .pay-timeline{position:relative;padding-left:28px;margin-top:10px}
+  .pay-timeline::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .pay-node{position:relative;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.2s}
+  .pay-node:hover{border-color:#c5d0e5;box-shadow:var(--shadow-sm)}
+  .pay-node::before{
+    content:"";position:absolute;left:-24px;top:20px;width:14px;height:14px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent)
+  }
+  .pay-node.highlight{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .pay-node.highlight::before{background:var(--accent)}
+  .pay-node .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .pay-node .pct{font-size:22px;font-weight:800;color:var(--accent)}
+  .pay-node .amt{color:var(--muted);font-size:13px}
+  .pay-node .cond{margin-top:8px;color:var(--text-2);font-size:13.5px}
+
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:820px){.dual{grid-template-columns:1fr}}
+  .party{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:.2s}
+  .party:hover{box-shadow:var(--shadow-sm)}
+  .party.a{border-top:3px solid var(--accent)}
+  .party.b{border-top:3px solid var(--accent-2)}
+  .party h3{margin:0 0 6px}
+  .party .sub{color:var(--muted);font-size:12px;margin-bottom:10px}
+  .party ul{margin:6px 0 0 18px;padding:0;color:var(--text-2)}
+  .party li{margin:6px 0}
+
+  .trigger{
+    background:#fff;border:1px solid var(--line);border-left:3px solid var(--danger);
+    border-radius:10px;padding:12px 14px;transition:.2s
+  }
+  .trigger:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+  .trigger .t{color:var(--danger);font-weight:700;font-size:13px;margin-bottom:4px}
+  .trigger .d{color:var(--text-2);font-size:13.5px}
+
+  footer{max-width:1200px;margin:40px auto;padding:0 24px;color:var(--muted);font-size:12px;text-align:center}
+  .disclaim{margin-top:6px;color:#9aa5bb}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:8px;transition:.2s}
+  details[open]{box-shadow:var(--shadow-sm)}
+  details summary{cursor:pointer;color:var(--accent);font-weight:600;outline:none}
+  details[open] summary{margin-bottom:8px}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .toolbar input[type="search"]{
+    flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--text);font-size:14px;outline:none;transition:.2s
+  }
+  .toolbar input[type="search"]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .toolbar .filter{display:flex;gap:6px;flex-wrap:wrap}
+  .toolbar .filter button{
+    padding:8px 12px;border:1px solid var(--line);background:#fff;color:var(--text-2);
+    border-radius:999px;font-size:12.5px;cursor:pointer;transition:.15s
+  }
+  .toolbar .filter button:hover{border-color:var(--accent);color:var(--accent)}
+  .toolbar .filter button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  tr.hidden{display:none}
+
+  .toTop{
+    position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    background:var(--accent);color:#fff;border:none;cursor:pointer;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(10px);transition:.25s;font-size:18px;z-index:30
+  }
+  .toTop.show{opacity:1;transform:translateY(0)}
+  .toTop:hover{filter:brightness(1.08)}
+
+  .fade{opacity:0;transform:translateY(10px);transition:.45s cubic-bezier(.2,.6,.2,1)}
+  .fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <div class="brand">甲方 × 乙方 · <span>独立储能开发协议</span></div>
+    <a class="tab" href="#payment">付款方式</a>
+    <a class="tab" href="#overview">协议概览</a>
+    <a class="tab" href="#duty">各方责任</a>
+    <a class="tab" href="#breach">违约责任</a>
+    <a class="tab" href="#risk">风控保障</a>
+    <a class="tab" href="#milestone">里程碑</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-card fade">
+    <h1>独立储能电站合作开发协议</h1>
+    <p class="sub">合作主体：甲方（项目公司） · 乙方（开发服务方）　|　展示模式：条款脱敏</p>
+    <div class="meta">
+      <div class="card"><div class="k">项目规模</div><div class="v">100 MW / 400 MWh</div></div>
+      <div class="card"><div class="k">接入电压等级</div><div class="v">220 kV 出线</div></div>
+      <div class="card"><div class="k">服务费单价</div><div class="v">0.03 元 / Wh</div></div>
+      <div class="card"><div class="k">暂计服务费（含税 6%）</div><div class="v">￥1,200 万元</div></div>
+      <div class="card"><div class="k">支付期数</div><div class="v">4 期（30 / 20 / 20 / 30）</div></div>
+      <div class="card"><div class="k">协议份数</div><div class="v">一式 6 份 · 双方各执 3 份</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="pay-hero fade">
+  <div class="pay-hero-head">
+    <h2>付款比例与付款条件</h2>
+    <div class="tip">点击色条或卡片查看详细条件 · 鼠标悬停自动高亮对应节点</div>
+  </div>
+  <div class="bar-wrap">
+    <div class="bar" id="payBar" aria-label="付款比例条">
+      <div class="seg1" data-step="1" title="30% · 360 万">30%</div>
+      <div class="seg2" data-step="2" title="20% · 240 万">20%</div>
+      <div class="seg3" data-step="3" title="20% · 240 万">20%</div>
+      <div class="seg4" data-step="4" title="30% · 360 万">30%</div>
+    </div>
+    <div class="pay-cards" id="payCards">
+      <div class="pay-card" data-step="1">
+        <div class="step">阶段一 · 项目前期手续完成</div>
+        <div class="pct">30%</div>
+        <div class="amt">￥360 万</div>
+        <div class="title">项目前期义务全部达成</div>
+        <div class="eta">协议签订且前期手续完成后 7 个工作日内</div>
+        <div class="cond">
+          <div class="hd">完成条件</div>
+          <ul class="cond-list">
+            <li>项目投资协议签订、发改委备案证取得</li>
+            <li>项目纳规（如有）、可行性研究报告（含终可研）完成</li>
+            <li>省电网接入系统方案及批复取得</li>
+            <li>送出线路工程可研报告完成</li>
+            <li>项目用地及送出线路工程八大局支持意见</li>
+            <li>压覆矿查询、项目用地初勘、选址意见书 / 红线图</li>
+            <li>220 kV 变电站联合接入协议签署（如涉及）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-card" data-step="2">
+        <div class="step">阶段二 · 施工条件具备</div>
+        <div class="pct">20%</div>
+        <div class="amt">￥240 万</div>
+        <div class="title">开工及送出线路施工条件</div>
+        <div class="eta">达到开工条件、甲方进场施工满 1 个月后 7 个工作日内</div>
+        <div class="cond">
+          <div class="hd">完成条件</div>
+          <ul class="cond-list">
+            <li>建设用地出让协议签订（含土地证），符合储能项目用地要求</li>
+            <li>环评、安评、节能评估、地质灾害、社稳评估、水保方案等完成</li>
+            <li>报规报建、电力建设安全管理备案</li>
+            <li>建设用地规划许可证、建设工程规划许可证取得</li>
+            <li>开工许可证、建设工程施工许可证取得</li>
+            <li>送出线路工程核准、征地补偿、青赔完成</li>
+            <li>设计文件及施工图审查、消防图审合格证</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-card" data-step="3">
+        <div class="step">阶段三 · 项目竣工并网</div>
+        <div class="pct">20%</div>
+        <div class="amt">￥240 万</div>
+        <div class="title">竣工验收 · 并网 · 交易入市</div>
+        <div class="eta">项目竣工验收并完成并网及交易入市后 7 个工作日内</div>
+        <div class="cond">
+          <div class="hd">完成条件</div>
+          <ul class="cond-list">
+            <li>项目竣工验收完成、取得验收报告</li>
+            <li>对侧间隔改造完成、并网验收通过</li>
+            <li>电价协议、计量复函取得</li>
+            <li>并网调度协议、高压供用电合同、购售电合同签订</li>
+            <li>消防验收通过</li>
+            <li>中长期交易协议及售电合同签订</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pay-card" data-step="4">
+        <div class="step">阶段四 · 正式投产运营</div>
+        <div class="pct">30%</div>
+        <div class="amt">￥360 万</div>
+        <div class="title">接入试运行 · 涉网试验 · 转商运</div>
+        <div class="eta">涉网试验、转商运满 1 个月后 1 个月内</div>
+        <div class="cond">
+          <div class="hd">完成条件</div>
+          <ul class="cond-list">
+            <li>接入系统试运行完成</li>
+            <li>涉网试验通过</li>
+            <li>现货交易协议、电力交易中心注册入市（取得交易账户及 Ukey）</li>
+            <li>项目正式转商运满 1 个月</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<section id="overview" class="fade">
+  <div class="section-title"><span class="num">1</span><h2>协议主要内容梳理</h2><span class="hint">（协议第一条~第二条、鉴于条款）</span></div>
+  <div class="grid c2">
+    <div class="card">
+      <h3>合作背景</h3>
+      <ul>
+        <li>甲方具备电网侧储能电站项目技术与管理优势，规划拓展电化学储能业务。</li>
+        <li>乙方为依法设立的新能源电化学储能系统开发、建设、投资与综合运营公司。</li>
+        <li>甲方委托乙方开发山东省范围内 单站容量 ≥ 400 MWh、220 kV 出线接入的储能项目；目前意向项目为 100 MW/400 MWh。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>合作原则</h3>
+      <ul>
+        <li>互惠互利、优势互补、共同发展。</li>
+        <li>乙方负责开发建设全流程合法合规全套完整手续办理，费用由乙方承担（土地获取费用除外）。</li>
+        <li>甲方可委派专人协助办理并提供技术支持，仅按约定支付服务费。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid c4" style="margin-top:14px">
+    <div class="card"><h3>① 项目前期</h3><ul>
+      <li>投资协议、备案证、纳规</li>
+      <li>可研（含终可研）</li>
+      <li>省电网接入系统方案及批复</li>
+      <li>送出线路可研、八大局支持意见</li>
+      <li>压覆矿查询、用地初勘、选址意见书/红线图</li>
+      <li>《联合接入协议》等</li>
+    </ul></div>
+    <div class="card"><h3>② 施工条件</h3><ul>
+      <li>建设用地出让协议（含土地证）</li>
+      <li>环评、安评、节能评估、地灾、稳评、水保</li>
+      <li>林业砍伐复垦（含植被恢复费）</li>
+      <li>用地/工程规划许可证、开工许可、施工许可证</li>
+      <li>送出线路核准、征占地、青赔</li>
+      <li>消防图审、施工图审查等</li>
+    </ul></div>
+    <div class="card"><h3>③ 验收并网</h3><ul>
+      <li>对侧间隔改造手续、时间及费用</li>
+      <li>验收及停电计划、电价协议、计量复函</li>
+      <li>并网验收、并网调度协议</li>
+      <li>高压供用电合同、购售电合同</li>
+      <li>消防验收</li>
+    </ul></div>
+    <div class="card"><h3>④ 转商运</h3><ul>
+      <li>协助落实涉网试验</li>
+      <li>接入系统试运行</li>
+      <li>转正式运行（转商运）</li>
+      <li>电力交易中心注册入市（账户+Ukey）</li>
+      <li>凡未列明但仍需办理的手续均属乙方义务</li>
+    </ul></div>
+  </div>
+
+  <details>
+    <summary>费用划分（协议第三条（一）第 2 款）</summary>
+    <div style="margin-top:6px;color:var(--text-2)">
+      甲方承担：土地租赁费、招拍挂费、土地出让价款、相关证件工本费、勘界费、不动产权证测绘费、权籍调查报告，以及前述事项产生的税费。<br/>
+      乙方承担：上述之外的全部开发费用（含各类报告、勘察设计成本、外线水保费等）。
+    </div>
+  </details>
+</section>
+
+<section id="payment" class="fade">
+  <div class="section-title"><span class="num">2</span><h2>付款方式与付款条件（详情）</h2><span class="hint">（协议第三条）</span></div>
+
+  <div class="grid c2">
+    <div class="card">
+      <h3>计价方式</h3>
+      <p style="margin:6px 0;color:var(--text-2)">
+        服务费 = <b style="color:var(--text)">0.03 元/Wh × 实际容量</b><br/>
+        实际容量 = <i>省电网接入批复容量 与 电站实际建成容量 取低值</i>
+      </p>
+      <div class="big">￥1,200 万元</div>
+      <div style="color:var(--muted);font-size:13px">按 400 MWh 暂计；实际容量低于 400 MWh 的差额从应付款中扣除。</div>
+      <div style="margin-top:10px">
+        <span class="chip">含税价</span><span class="chip">税率 6%</span>
+        <span class="chip">不含税：￥11,320,754.72</span>
+        <span class="chip">税额：￥679,245.28</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>发票与到账</h3>
+      <ul>
+        <li>乙方应在甲方付款前 <b>3 个工作日内</b> 提供等额合格增值税专用发票（税率 6%）。</li>
+        <li>未按要求开票 → 甲方有权暂缓付款，不承担延期支付责任。</li>
+        <li>收款账户：已脱敏处理，仅展示为乙方指定收款账户。</li>
+        <li>支付豁免：甲方已付款 ≠ 对应付款条件已成就，乙方仍须继续履行并提供证明文件。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 6px">支付触发点与到账时限</h3>
+  <div style="color:var(--muted);font-size:12.5px;margin-bottom:8px">各阶段完成条件详见首屏“付款比例与付款条件”看板；此处仅列示各阶段触发付款的关键节点。</div>
+  <div class="pay-timeline" id="payTimeline">
+    <div class="pay-node" data-step="1">
+      <div class="head">
+        <div><b>阶段一 · 项目前期手续完成</b>（第 2 条第 1.1 款全部义务）</div>
+        <div><span class="pct">30%</span> <span class="amt">￥360 万</span></div>
+      </div>
+      <div class="cond"><b>触发点：</b>协议签订 ＋ 前期手续全部完成 → 经乙方书面提示，甲方 <b>7 个工作日内</b> 支付。</div>
+    </div>
+    <div class="pay-node" data-step="2">
+      <div class="head">
+        <div><b>阶段二 · 施工条件具备</b>（第 2 条第 1.2 款全部义务）</div>
+        <div><span class="pct">20%</span> <span class="amt">￥240 万</span></div>
+      </div>
+      <div class="cond"><b>触发点：</b>达到合法合规开工及送出线路施工条件 ＋ 甲方进场施工 <b>满 1 个月</b> ＋ 无合同纠纷 → 经乙方书面提示，甲方（或其指定第三方）<b>7 个工作日内</b> 支付。</div>
+    </div>
+    <div class="pay-node" data-step="3">
+      <div class="head">
+        <div><b>阶段三 · 项目竣工并网</b>（第 2 条第 1.3 款全部义务）</div>
+        <div><span class="pct">20%</span> <span class="amt">￥240 万</span></div>
+      </div>
+      <div class="cond"><b>触发点：</b>项目竣工验收并完成并网、诸并网协议签署、完成电力交易中心注册入市 → <b>7 个工作日内</b> 支付。</div>
+    </div>
+    <div class="pay-node" data-step="4">
+      <div class="head">
+        <div><b>阶段四 · 正式投产运营</b>（第 2 条第 1.4 款全部义务）</div>
+        <div><span class="pct">30%</span> <span class="amt">￥360 万</span></div>
+      </div>
+      <div class="cond"><b>触发点：</b>接入系统试运行 ＋ 涉网试验 ＋ <b>转商运满 1 个月</b> → 经乙方书面提示，甲方（或其指定第三方）<b>1 个月内</b> 支付。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:10px">
+    <h3>可扣减事项（甲方支付时有权从应付款中扣除）</h3>
+    <ul>
+      <li>实际接入容量低于 400 MWh 产生的总价差额（按节点分批或一次性扣除）。</li>
+      <li>因项目实际需求由甲方代乙方垫付的任意费用（征地、青苗、送出线路接入致第三方损失等）。</li>
+      <li>乙方应付给甲方的各项索赔款、违约金及损失赔偿（累计扣除不超过累计应付服务费）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="duty" class="fade">
+  <div class="section-title"><span class="num">3</span><h2>各方责任</h2><span class="hint">（协议第二、三、六、九条）</span></div>
+  <div class="dual">
+    <div class="party a">
+      <h3>甲方 · 项目公司</h3>
+      <div class="sub">作为业主单位、付款方，主要义务为付款与项目土地获取</div>
+      <ul>
+        <li>按协议第三条约定的节点、金额、期限向乙方支付服务费。</li>
+        <li>承担项目土地获取费用（土地租赁费、招拍挂费、土地出让价款、证件工本费、勘界费、不动产权测绘费、权籍调查报告及相关税费）。</li>
+        <li>可委派专人协助乙方办理手续并提供技术支持。</li>
+        <li>有权审核乙方对外签署的并网相关协议内容及条款（须甲方书面同意）。</li>
+        <li>有权决定付款方式，包括安排第三方与乙方另签合作协议代付服务费（乙方应配合）。</li>
+        <li>保密义务；对内部人员索贿行为接受举报并查处。</li>
+      </ul>
+    </div>
+    <div class="party b">
+      <h3>乙方 · 开发服务方</h3>
+      <div class="sub">承担项目开发建设全流程合法合规手续办理义务</div>
+      <ul>
+        <li><b>项目前期</b>：完成备案、纳规、可研、省电网接入批复、选址、联合接入协议等全部手续。</li>
+        <li><b>施工条件</b>：完成土地、环评、安评、稳评、水保、规划/施工许可、消防图审、施工图审查等，使项目合法合规达到开工条件。</li>
+        <li><b>送出线路</b>：完成送出线路核准、征占地、青赔、跨高铁/高速（若有）的所有手续及赔停费用。</li>
+        <li><b>验收并网</b>：完成对侧间隔改造、验收、并网调度协议、购售电合同、现货及中长期交易协议、电力交易中心注册入市。</li>
+        <li><b>转商运</b>：协助接入系统试运行、涉网试验及转正式商运。</li>
+        <li>承担除甲方土地获取费用以外的 <b>全部</b> 开发费用（各类报告、勘察设计、外线水保费等）。</li>
+        <li>按甲方付款前 3 个工作日开具合格 6% 增值税专用发票。</li>
+        <li>保密义务、廉洁义务；配合甲方安排的第三方付款方式。</li>
+        <li>所有对外签订的并网相关协议须与甲方协商并经甲方书面同意后方可签署。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>连带责任保证人（已脱敏）</h3>
+    <div class="grid c2">
+      <div>
+        <span class="chip">法定代表人</span><b>保证人 A</b>
+        <div style="color:var(--text-2);font-size:13px;margin-top:4px">为乙方履约提供无条件、独立、不可撤销的连带责任保证；保证期 2 年，自主合同履行期限届满之日起算。</div>
+      </div>
+      <div>
+        <span class="chip">实际控制人</span><b>保证人 B</b>
+        <div style="color:var(--text-2);font-size:13px;margin-top:4px">为乙方履约提供无条件、独立、不可撤销的连带责任保证；保证范围包括主债权、利息、违约金、损害赔偿金及实现债权的律师费、诉讼费等费用。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="breach" class="fade">
+  <div class="section-title"><span class="num">4</span><h2>违约责任与根本性违约</h2><span class="hint">（协议第四、五条）</span></div>
+
+  <div class="grid c2">
+    <div class="card">
+      <h3>一般违约 · 乙方逾期</h3>
+      <ul>
+        <li>乙方未按附件一约定工作按期完成：<b>按合同总金额 ‰ / 日</b> 支付逾期违约金。</li>
+        <li>甲方有权延期支付相应费用，直至付款前提达成。</li>
+        <li>逾期超 <b>15 个工作日</b> 或工作达不到甲方要求：甲方有权另选合作方完成，成本从应付服务费中扣除，未触发单方解除前双方继续履行。</li>
+        <li>因甲方无正当理由迟延付款或不配合，乙方完成时间顺延且不担责。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>一般违约 · 甲方迟延付款</h3>
+      <ul>
+        <li>甲方无正当理由迟延支付应付费用：按 <b>该阶段应付未付金额 ‰ / 日</b> 向乙方支付违约金。</li>
+      </ul>
+      <h3 style="margin-top:14px">乙方履约瑕疵解除权</h3>
+      <ul>
+        <li>乙方未如实履行、声明/保证/承诺虚假、不能按期完成或信息不实致项目失败 → 甲方有权 <b>单方解除</b>，乙方 <b>退还已收服务费</b>。</li>
+        <li>赔付责任上限 = 甲方已付服务费。</li>
+        <li>赔偿范围：直接损失（人员、物资、土地获取费等）+ 向第三方承担的违约责任 + 声誉损失 + 律师费/公证费等维权费用。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin:18px 0 8px;color:var(--warn)">根本性违约情形（第五条第 1 款）— 触发即甲方单方终止 · 不再支付剩余款项 · 项目归甲方所有</h3>
+  <div class="grid c2">
+    <div class="trigger"><div class="t">(1) 接入容量不足</div><div class="d">最终获取的省电网接入容量 低于 400 MWh。</div></div>
+    <div class="trigger"><div class="t">(2) 接入方案电压不足</div><div class="d">批复的接入变电站/间隔/间隔出线 低于 220 kV 电压等级。</div></div>
+    <div class="trigger"><div class="t">(3) 接入批复逾期</div><div class="d">乙方未能在 <b>2026 年 8 月</b> 前取得省电网接入系统方案及批复。</div></div>
+    <div class="trigger"><div class="t">(4) 联合接入协议逾期</div><div class="d">未能在 <b>2026 年 8 月</b> 前完成约定 220 kV 变电站接入及与对应合作主体签署相应文件。</div></div>
+    <div class="trigger"><div class="t">(5) 送出线路手续逾期</div><div class="d">未能在 <b>2026 年 9 月</b> 前取得送出线路核准、征占地、青赔等外线手续。</div></div>
+    <div class="trigger"><div class="t">(6) 送出线路超距</div><div class="d">送出线路工程 超过 5 公里，或地埋部分 超过 1 公里。</div></div>
+    <div class="trigger"><div class="t">(7) 9 个月内未达开工条件</div><div class="d">协议签订之日起 <b>9 个月内</b> 未使项目达到合法合规开工条件，或未取得电力接入批复，或达不到储能用地要求（含容积率）。</div></div>
+    <div class="trigger"><div class="t">(8) 竣工并网失败</div><div class="d">因乙方原因项目未能竣工，或未完成并网验收和涉网试验，未取得验收报告。</div></div>
+    <div class="trigger"><div class="t">(9) 对侧间隔改造逾期</div><div class="d">批复指定的对侧变电站间隔改造未能在 <b>2027 年 3 月 1 日前</b> 完成。</div></div>
+    <div class="trigger"><div class="t">(10) 主体不一致</div><div class="d">备案证、省电网接入批复及土地证等主体不一致，导致无法办理报规报建等手续文件。</div></div>
+    <div class="trigger"><div class="t">(11) 转委托超限</div><div class="d">附件一待办事项中超过 2 项（含）需甲方另行委托第三方完成。</div></div>
+    <div class="trigger"><div class="t">(额外) 拒绝配合第三方付款</div><div class="d">甲方安排第三方与乙方另签合作协议代付服务费，乙方未配合 → 视为根本违约。</div></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>根本违约的返还与逾期违约金</h3>
+    <ul>
+      <li>乙方根本违约 → 甲方书面通知后 <b>7 个工作日内</b> 返还已付全部款项。</li>
+      <li>每逾期 1 日，按 <b>双方共同选定的实际项目总价 ‰</b> 向甲方支付违约金。</li>
+      <li>该条款不因协议无效、撤销、终止而失效；不影响乙方其他违约责任。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>廉洁条款违约（第六条）</h3>
+    <ul>
+      <li>乙方人员商业贿赂一经查实，甲方可行使：随时解除本/任一/全部合同并不支付未结款；列入黑名单永不合作；支付 <b>不少于贿赂/不正当利益 10 倍</b> 的惩罚性违约金，<b>最低 100 万元</b>；承担调查、审计、律师、差旅、诉讼等全部费用及甲方全部经济损失；构成刑事犯罪移交司法机关。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>保密条款违约（第九条）</h3>
+    <ul>
+      <li>违反保密义务：向受害方支付 <b>违约赔偿金 100 万元</b>；不足以弥补损失的，另行承担补充赔偿责任。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="risk" class="fade">
+  <div class="section-title"><span class="num">5</span><h2>风控措施与保障</h2><span class="hint">（源自协议对价、节点、担保、扣减、终止等安排）</span></div>
+  <div class="grid c3">
+    <div class="card"><h3>1 · 付款与履约挂钩</h3><ul>
+      <li>按 4 大节点分期支付（30/20/20/30）。</li>
+      <li>每一节点均以乙方 <b>完成对应条款全部义务</b> 为付款条件。</li>
+      <li>乙方书面提示 + 7 工作日内（末期 1 个月）到账。</li>
+    </ul></div>
+    <div class="card"><h3>2 · 容量核减机制</h3><ul>
+      <li>服务费以 批复容量 与 实建容量 取低值 × 0.03 元/Wh 结算。</li>
+      <li>实际低于 400 MWh 的差额，可分批或一次性从应付款中扣除。</li>
+    </ul></div>
+    <div class="card"><h3>3 · 应付款抵扣权</h3><ul>
+      <li>甲方代乙方垫付的费用（征地、青赔、第三方损失）。</li>
+      <li>乙方应付的违约金、索赔款、损失赔偿。</li>
+      <li>累计扣除不超过累计应付服务费。</li>
+    </ul></div>
+    <div class="card"><h3>4 · 发票前置</h3><ul>
+      <li>付款前 3 个工作日必须开具等额 6% 增值税专用发票。</li>
+      <li>未开票 → 暂缓付款且不担逾期责任。</li>
+    </ul></div>
+    <div class="card"><h3>5 · 连带责任保证</h3><ul>
+      <li>法定代表人（保证人 A）+ 实际控制人（保证人 B）签署 <b>无条件、独立、不可撤销</b> 连带责任保证函。</li>
+      <li>保证期 2 年，自主合同履行期届满起算。</li>
+      <li>保证范围含主债权、利息、违约金、损害赔偿金及实现债权费用。</li>
+    </ul></div>
+    <div class="card"><h3>6 · 根本违约终止权</h3><ul>
+      <li>触发 11 项情形之一即可单方终止，不再支付剩余款项。</li>
+      <li>项目归甲方所有；已付款 7 个工作日内返还，逾期按 ‰/日 计违约金。</li>
+    </ul></div>
+    <div class="card"><h3>7 · 替代履行权</h3><ul>
+      <li>乙方逾期 &gt; 15 个工作日或工作不达标，甲方可另选合作方完成，成本从应付款中扣除。</li>
+    </ul></div>
+    <div class="card"><h3>8 · 对外签约审核权</h3><ul>
+      <li>乙方对外签署的并网相关协议（购售电、调度、交易等）<b>须经甲方书面同意</b>。</li>
+      <li>乙方选址 <b>须报甲方书面确认</b>。</li>
+    </ul></div>
+    <div class="card"><h3>9 · 支付灵活安排</h3><ul>
+      <li>甲方可安排指定第三方与乙方另签合作协议代付服务费。</li>
+      <li>乙方不配合 = 根本违约。</li>
+    </ul></div>
+    <div class="card"><h3>10 · 廉洁与保密</h3><ul>
+      <li>商业贿赂惩罚性违约金 ≥ 10 倍不正当利益且 ≥ 100 万元。</li>
+      <li>保密违约赔偿金 100 万元 + 补充赔偿。</li>
+      <li>举报通道：已脱敏处理，不展示具体联系信息。</li>
+    </ul></div>
+    <div class="card"><h3>11 · 支付豁免条款</h3><ul>
+      <li>甲方已付款不代表付款条件已成就。</li>
+      <li>乙方仍须继续履行并提供证明文件。</li>
+    </ul></div>
+    <div class="card"><h3>12 · 送达与管辖</h3><ul>
+      <li>通知采用邮寄/专人/传真/电子邮件书面形式，送达指定地址即视为送达（拒收或失联的，交邮后第 3 日视为送达）。</li>
+      <li>协商不成提交 <b>起诉方所在地</b> 人民法院诉讼。</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="milestone" class="fade">
+  <div class="section-title"><span class="num">6</span><h2>关键里程碑（附件一 · 进度计划表）</h2></div>
+  <div class="toolbar">
+    <input type="search" id="msSearch" placeholder="搜索办理内容（如 接入批复、许可证…）" />
+    <div class="filter" id="msFilter">
+      <button class="active" data-year="all">全部</button>
+      <button data-year="2026">2026 年</button>
+      <button data-year="2027">2027 年</button>
+    </div>
+  </div>
+  <table id="msTable">
+    <thead>
+      <tr><th style="width:60px">序号</th><th>需办理内容</th><th style="width:180px">计划完成时间</th></tr>
+    </thead>
+    <tbody>
+      <tr data-year="2026"><td>1</td><td>项目纳规（如有）</td><td>2026-06-30</td></tr>
+      <tr data-year="2026"><td>2</td><td>省电网接入批复</td><td>2026-07-31</td></tr>
+      <tr data-year="2026"><td>3</td><td>联合接入协议</td><td>2026-07-31</td></tr>
+      <tr data-year="2026"><td>4</td><td>土地租赁 / 拍地手续</td><td>2026-09-01</td></tr>
+      <tr data-year="2026"><td>5</td><td>建设用地规划许可证</td><td>2026-09-10</td></tr>
+      <tr data-year="2026"><td>6</td><td>建设工程规划许可证</td><td>2026-09-10</td></tr>
+      <tr data-year="2026"><td>7</td><td>施工许可证</td><td>2026-09-10</td></tr>
+      <tr data-year="2026"><td>8</td><td>送出线路工程核准</td><td>2026-09-10</td></tr>
+      <tr data-year="2026"><td>9</td><td>送出线路工程征地</td><td>2026-09-10</td></tr>
+      <tr data-year="2027"><td>10</td><td>对侧变电站间隔改造 / 扩建完成</td><td>2027-03-01</td></tr>
+      <tr data-year="2027"><td>11</td><td>购售电合同、并网调度协议、高压供用电合同</td><td>2027-04-01</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<button class="toTop" id="toTop" aria-label="回到顶部">↑</button>
+
+<footer>
+  <div>本页面仅根据已脱敏处理的独立储能合作开发协议内容整理展示，不新增协议之外事项。</div>
+  <div class="disclaim">最终条款以双方正式签署的协议文本为准。</div>
+</footer>
+
+<script>
+(function(){
+  // 付款比例条 / 卡片 / 时间轴 联动
+  const cards = document.querySelectorAll('.pay-card');
+  const segs  = document.querySelectorAll('#payBar > div');
+  const nodes = document.querySelectorAll('#payTimeline .pay-node');
+  function setActive(step){
+    cards.forEach(c => c.classList.toggle('active', c.dataset.step === String(step)));
+    segs.forEach(s => s.classList.toggle('active', s.dataset.step === String(step)));
+    nodes.forEach(n => n.classList.toggle('highlight', n.dataset.step === String(step)));
+  }
+  cards.forEach(c => c.addEventListener('click', () => setActive(c.dataset.step)));
+  segs.forEach(s => {
+    s.addEventListener('click', () => {
+      setActive(s.dataset.step);
+      document.getElementById('payment').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    s.addEventListener('mouseenter', () => setActive(s.dataset.step));
+  });
+  setActive(1);
+
+  // 导航滚动高亮
+  const tabs = document.querySelectorAll('.nav a.tab');
+  const sections = [...tabs].map(t => document.querySelector(t.getAttribute('href'))).filter(Boolean);
+  const tabMap = new Map(sections.map((sec,i)=>[sec.id, tabs[i]]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        tabs.forEach(t => t.classList.remove('active'));
+        const t = tabMap.get(e.target.id);
+        if(t) t.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  sections.forEach(s => io.observe(s));
+
+  // 渐显
+  const fadeIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); fadeIO.unobserve(e.target); } });
+  }, {threshold:0.08});
+  document.querySelectorAll('.fade').forEach(el => fadeIO.observe(el));
+
+  // 里程碑搜索 + 年份过滤
+  const rows = document.querySelectorAll('#msTable tbody tr');
+  const input = document.getElementById('msSearch');
+  const filterBtns = document.querySelectorAll('#msFilter button');
+  let currentYear = 'all';
+  function applyFilter(){
+    const q = (input.value||'').trim().toLowerCase();
+    rows.forEach(r => {
+      const text = r.children[1].textContent.toLowerCase();
+      const y = r.dataset.year;
+      const okYear = currentYear === 'all' || y === currentYear;
+      const okText = !q || text.includes(q);
+      r.classList.toggle('hidden', !(okYear && okText));
+    });
+  }
+  input.addEventListener('input', applyFilter);
+  filterBtns.forEach(b => b.addEventListener('click', () => {
+    filterBtns.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    currentYear = b.dataset.year;
+    applyFilter();
+  }));
+
+  // 回到顶部
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 600);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+})();
+</script>
+</body>
+</html>
